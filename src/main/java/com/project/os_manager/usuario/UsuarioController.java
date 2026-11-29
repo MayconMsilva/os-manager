@@ -55,6 +55,7 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> desativar(@PathVariable Long id){
         service.desativar(id);
         return ResponseEntity.noContent().build();

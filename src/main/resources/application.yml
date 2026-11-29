@@ -22,6 +22,24 @@ spring:
 server:
   port: 8080
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
 os-manager:
   preventivas:
     cron: "0 0 6 * * *"
+  jwt:
+    secret: ${JWT_SECRET:chave-secreta-apenas-para-desenvolvimento-local-123456}
+    expiracao-minutos: 60
+  admin:
+    nome: ${ADMIN_NOME:Administrador}
+    email: ${ADMIN_EMAIL:admin@osmanager.local}
+    senha: ${ADMIN_SENHA:Admin@12345}
