@@ -7,11 +7,17 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import javax.security.sasl.AuthenticationException;
+import java.nio.file.AccessDeniedException;
 import java.util.List;
 
 @Slf4j
@@ -46,6 +52,27 @@ public class GlobalExceptionHandler {
         return resposta(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage(), request, null);
     }
 
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ApiError> tratarCredenciaisInvalidas(BadCredentialsException ex,
+                                                               HttpServletRequest request){
+        return resposta(HttpStatus.UNAUTHORIZED,"E-mail ou Senha Inválidos", request, null);
+
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiError> tratarNaoAutenticado(AuthenticationException ex,
+                                                         HttpServletRequest request){
+        return resposta(HttpStatus.UNAUTHORIZED,
+                "Autenticação Necessária ou Token Inválido/Expirado", request, null);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiError> tratarAcessoNegado(AccessDeniedException ex,
+                                                       HttpServletRequest request){
+        return resposta(HttpStatus.FORBIDDEN,
+                "Acesso Negado: Você não tem Permissão para esta Operação", request, null);
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> tratarCorpoInválido(HttpMessageNotReadableException ex,
                                                         HttpServletRequest request){
@@ -58,6 +85,27 @@ public class GlobalExceptionHandler {
                                                        HttpServletRequest request){
         String mensagem = "Valor Inválido para o parâmetro '" + ex.getName() + "': " + ex.getValue();
         return resposta(HttpStatus.BAD_REQUEST, mensagem, request, null);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ApiError> tratarMetodoNaoSuportado(HttpRequestMethodNotSupportedException ex,
+                                                             HttpServletRequest request){
+        String mensagem = "Método" + ex.getMethod() + "não é suportado para este endereço";
+        return resposta(HttpStatus.METHOD_NOT_ALLOWED, mensagem, request, null);
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ApiError> tratarTipodeMidiaNaoSuportada(HttpMediaTypeNotSupportedException ex,
+                                                                  HttpServletRequest request){
+
+        return resposta(HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+                "Tipo de Conteúdo não suportado. Use application/json", request, null);
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> tratarRotaInexistente(NoResourceFoundException ex,
+                                                          HttpServletRequest request){
+        return resposta(HttpStatus.NOT_FOUND, "Endereço Não Encontrado", request, null);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
