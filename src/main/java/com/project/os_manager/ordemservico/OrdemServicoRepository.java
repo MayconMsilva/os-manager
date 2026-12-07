@@ -20,12 +20,15 @@ public interface OrdemServicoRepository extends JpaRepository<OrdemServicoEntity
             select os from OrdemServicoEntity os
             join fetch os.equipamento e
             join fetch e.cliente
+            left join fetch os.tecnico t
             where(:status is null or os.status = :status)
                 and(:equipamentoId is null or e.id = :equipamentoId)
+                and(:tecnicoId is null or t.id = :tecnicoId
                 order by os.abertaEm desc
             """)
     List<OrdemServicoEntity> filtrar(@Param("status")StatusOrdemServico status,
-                                     @Param("equipamentoId") Long equipamentoId);
+                                     @Param("equipamentoId") Long equipamentoId,
+                                     @Param("tecnicoId") Long tecnicoId);
 
 
     boolean existsByPlanoPreventivoIdAndStatusIn(Long planoId, Collection<StatusOrdemServico> status);

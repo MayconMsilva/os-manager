@@ -1,6 +1,7 @@
 package com.project.os_manager.ordemservico;
 
 import com.project.os_manager.ordemservico.enums.StatusOrdemServico;
+import com.project.os_manager.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -33,11 +34,21 @@ public class OrdemServicoHistorico {
     @Column(name = "alterado_em", nullable = false, updatable = false)
     private OffsetDateTime alteradoEm;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", updatable = false)
+    private Usuario usuario;
+
     public OrdemServicoHistorico(OrdemServicoEntity ordemServico, StatusOrdemServico statusAnterior,
-                                 StatusOrdemServico statusNovo, OffsetDateTime alteradoEm){
+                                 StatusOrdemServico statusNovo, OffsetDateTime alteradoEm, Usuario usuario){
         this.ordemServico = ordemServico;
         this.statusAnterior = statusAnterior;
         this.statusNovo = statusNovo;
         this.alteradoEm = alteradoEm;
+        this.usuario = usuario;
+    }
+
+    public OrdemServicoHistorico (OrdemServicoEntity ordemServico, StatusOrdemServico statusAnterior,
+                                  StatusOrdemServico statusNovo, OffsetDateTime alteradoEm){
+        this(ordemServico, statusAnterior, statusNovo, alteradoEm, null);
     }
 }

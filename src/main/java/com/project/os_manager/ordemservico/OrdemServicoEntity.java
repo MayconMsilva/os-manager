@@ -5,6 +5,7 @@ import com.project.os_manager.ordemservico.enums.PrioridadeOrdemServico;
 import com.project.os_manager.ordemservico.enums.StatusOrdemServico;
 import com.project.os_manager.ordemservico.enums.TipoOrdemServico;
 import com.project.os_manager.planopreventivo.PlanoPreventivo;
+import com.project.os_manager.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -60,6 +61,11 @@ public class OrdemServicoEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "plano_preventivo_id", updatable = false)
     private PlanoPreventivo planoPreventivo;
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tecnico_id")
+    private Usuario tecnico;
 
 
     @PrePersist
