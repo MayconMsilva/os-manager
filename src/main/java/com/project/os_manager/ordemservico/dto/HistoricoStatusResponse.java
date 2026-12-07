@@ -9,7 +9,9 @@ public record HistoricoStatusResponse(
         Long id,
         StatusOrdemServico statusAnterior,
         StatusOrdemServico statusNovo,
-        OffsetDateTime alteradoEm
+        OffsetDateTime alteradoEm,
+        Long usuarioId,
+        String usuarioNome
 ) {
 
     public static HistoricoStatusResponse de(OrdemServicoHistorico historico){
@@ -17,7 +19,9 @@ public record HistoricoStatusResponse(
                 historico.getId(),
                 historico.getStatusAnterior(),
                 historico.getStatusNovo(),
-                historico.getAlteradoEm()
+                historico.getAlteradoEm(),
+                historico.getUsuario() != null ? historico.getUsuario().getId() : null,
+                historico.getUsuario() != null ? historico.getUsuario().getNome() : null
         );
     }
 }

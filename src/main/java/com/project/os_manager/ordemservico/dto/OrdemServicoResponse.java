@@ -22,7 +22,9 @@ public record OrdemServicoResponse(
         OffsetDateTime abertaEm,
         OffsetDateTime concluidaEm,
         String solucao,
-        String observacoes
+        String observacoes,
+        Long tecnicoId,
+        String tecnicoNome
 ) {
 
     public static OrdemServicoResponse de(OrdemServicoEntity os){
@@ -40,7 +42,9 @@ public record OrdemServicoResponse(
                 os.getAbertaEm(),
                 os.getConcluidaEm(),
                 os.getSolucao(),
-                os.getObservacoes()
+                os.getObservacoes(),
+                os.getTecnico() != null ? os.getTecnico().getId() : null,
+                os.getTecnico() != null ? os.getTecnico().getNome() : null
         );
     }
 }
